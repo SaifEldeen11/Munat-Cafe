@@ -8,21 +8,10 @@ import {
   SunMedium,
 } from "lucide-react";
 import { MenuShowcase, type MenuSection } from "@/components/menu-showcase";
+import { Reveal, ThemeToggle } from "@/components/site-effects";
 
-const createImage = (prompt: string, imageSize: string) =>
-  `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(
-    prompt,
-  )}&image_size=${imageSize}`;
-
-const heroImage = createImage(
-  "sunlit specialty coffee shop interior in Riyadh, warm cream walls, oak wood tables, soft morning light through tall windows, cozy neighborhood cafe, subtle greenery, quiet elegant atmosphere, editorial lifestyle photography, realistic",
-  "landscape_16_9",
-);
-
-const loungeImage = createImage(
-  "close view of a cozy cafe table with flat white, pastry, notebook, and sunlight across warm wood, homey coffee shop ambiance, realistic editorial food photography",
-  "portrait_4_3",
-);
+const heroImage = "/munat-hero.webp";
+const loungeImage = "/munat-feel.webp";
 
 const menuSections: MenuSection[] = [
   {
@@ -157,6 +146,8 @@ export default function Home() {
             </a>
           </div>
 
+          <ThemeToggle />
+
           <details className="relative md:hidden">
             <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--line)] bg-white/60 text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5" aria-hidden="true" />
@@ -186,6 +177,7 @@ export default function Home() {
         </div>
       </nav>
 
+      <Reveal>
       <section aria-labelledby="hero-title" className="mx-auto w-full max-w-7xl px-6 pb-10 pt-6 lg:px-10 lg:pt-10">
         <div className="overflow-hidden rounded-[2.5rem] border border-[var(--line)] bg-[var(--card)] shadow-[0_24px_80px_rgba(74,52,33,0.12)]">
           <div
@@ -200,7 +192,7 @@ export default function Home() {
               <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white/88 backdrop-blur">
                   <Sparkles className="h-4 w-4" />
-                  Quiet. Sunlit. Cozy.
+                  Quiet. Warm. Cozy.
                 </div>
 
                 <h1 id="hero-title" className="mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
@@ -271,7 +263,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section id="story" aria-labelledby="story-title" className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--card)] p-8 shadow-[0_18px_60px_rgba(74,52,33,0.08)] sm:p-10">
@@ -320,7 +314,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section aria-labelledby="featured-title" className="mx-auto w-full max-w-7xl px-6 py-6 lg:px-10">
         <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--card)] p-8 shadow-[0_18px_60px_rgba(74,52,33,0.08)] sm:p-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -358,7 +354,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section id="menu" aria-labelledby="menu-title" className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -376,7 +374,9 @@ export default function Home() {
 
         <MenuShowcase sections={menuSections} />
       </section>
+      </Reveal>
 
+      <Reveal>
       <section id="social" aria-labelledby="social-title" className="mx-auto w-full max-w-7xl px-6 py-6 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--card)] p-8 shadow-[0_18px_60px_rgba(74,52,33,0.08)] sm:p-10">
@@ -426,7 +426,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section id="find-us" aria-labelledby="find-us-title" className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
           <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--card)] p-8 shadow-[0_18px_60px_rgba(74,52,33,0.08)] sm:p-10">
@@ -494,6 +496,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       <footer className="border-t border-[var(--line)] px-6 py-8 lg:px-10">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
